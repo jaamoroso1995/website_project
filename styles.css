@@ -1,0 +1,240 @@
+/* ================================
+   THEME TOKENS
+==================================*/
+:root{
+  --primary:#3b82f6;
+  --primary-700:#2563eb;
+  --text-dark:#111827;
+  --text:#374151;
+  --text-muted:#6b7280;
+  --bg:#fafafa;
+
+  /* category colors */
+  --health:#ef4444;
+  --money:#10b981;
+  --transport:#f59e0b;
+  --dev:#3b82f6;
+  --science:#8b5cf6;
+  --security:#f43f5e;
+}
+
+/* ================================
+   GLOBAL
+==================================*/
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:#333;
+  background:var(--bg);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4,h5,h6{
+  font-family: Raleway, Inter, sans-serif;
+  color:var(--text-dark);
+  margin:0 0 .5rem;
+}
+a{color:inherit;text-decoration:none;transition:.25s}
+
+/* container */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* ================================
+   NAVBAR
+==================================*/
+.navbar{
+  position:fixed; inset:0 0 auto 0;
+  background:#fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+  z-index:10;
+  padding:18px 0;
+}
+.navbar-content{display:flex;align-items:center;justify-content:space-between}
+.navbar-logo{display:flex;align-items:center;gap:10px}
+.logo-icon{color:var(--primary);font-size:1.5rem}
+.site-title{font-weight:600}
+.navbar-links{display:flex;gap:20px}
+.nav-link{color:var(--text-muted);font-weight:500}
+.nav-link:hover{color:var(--primary)}
+
+/* ================================
+   HERO
+==================================*/
+.hero-section{
+  padding:140px 0 64px;
+  text-align:center;
+  background:linear-gradient(135deg, rgba(56,182,255,.10) 0%, rgba(0,212,255,.05) 100%);
+}
+.hero-title{font-size:clamp(2rem,4vw,2.75rem);font-weight:800}
+.hero-description{max-width:760px;margin:18px auto 22px;color:#444}
+.highlight{color:var(--primary)}
+.hero-buttons{display:flex;justify-content:center;gap:16px;margin-top:8px}
+.btn-primary,.btn-secondary{
+  padding:12px 26px;border-radius:10px;font-weight:700;transition:.25s;
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-700);transform:translateY(-2px)}
+.btn-secondary{border:2px solid var(--primary);color:var(--primary)}
+.btn-secondary:hover{background:#eff6ff}
+
+/* ================================
+   SECTIONS
+==================================*/
+.section{padding:80px 20px;text-align:center}
+.section-title{font-size:clamp(1.75rem,3vw,2rem);margin-bottom:.5rem}
+.section-description{max-width:720px;margin:0 auto 2rem;color:#555}
+
+/* soft washes */
+.history-section{background:#f9f9f9}
+.topics-section{background:linear-gradient(180deg,#eaf7ff 0%,#f7fbff 100%)}
+.applications-section{background:linear-gradient(180deg,#fff6e5 0%,#fffaf1 100%)}
+.careers-section{background:linear-gradient(180deg,#f4f9f4 0%,#f7fcf7 100%)}
+
+/* optional full-height history */
+.history-section{
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center
+}
+
+/* ================================
+   TIMELINE
+==================================*/
+.timeline{
+  position:relative; max-width:800px; margin:48px auto 0; padding-left:30px;
+  border-left:4px solid var(--primary);
+}
+.timeline-item{display:flex;align-items:flex-start;gap:20px;margin:0 0 36px}
+.timeline-icon{
+  background:var(--primary); color:#fff; border-radius:9999px;
+  width:48px;height:48px; display:grid;place-items:center;font-size:1.1rem;
+  box-shadow:0 6px 14px rgba(0,0,0,.15); transition:.25s
+}
+.timeline-icon:hover{transform:scale(1.1); background:var(--primary-700)}
+.timeline-content{
+  background:#fff; padding:18px 22px; border-radius:14px; text-align:left;
+  box-shadow:0 8px 20px rgba(0,0,0,.08); transition:.25s
+}
+.timeline-content:hover{transform:translateY(-3px)}
+.timeline-title{font-weight:700;color:var(--text)}
+
+/* ================================
+   CARDS (topics, apps, careers)
+==================================*/
+.topic-cards,.application-cards,.career-cards{
+  display:grid; grid-template-columns:1fr; gap:20px;
+}
+@media (min-width:768px){
+  .topic-cards,.application-cards,.career-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1024px){
+  .topic-cards,.application-cards,.career-cards{grid-template-columns:repeat(3,1fr)}
+}
+
+.topic-card,.application-card,.career-card{
+  background:#fff;border-radius:14px;padding:22px;
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  transition:.25s
+}
+.topic-card:hover,.application-card:hover,.career-card:hover{
+  transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,0,0,.12)
+}
+
+.topic-icon,.application-icon,.career-icon{
+  display:inline-grid; place-items:center; color:#fff;
+  width:56px;height:56px;border-radius:9999px;margin-bottom:12px;font-size:1.25rem
+}
+.topic-icon{background:var(--primary)}
+.healthcare{background:var(--health)}
+.finance{background:var(--money)}
+.transport{background:var(--transport)}
+.developer{background:var(--dev)}
+.scientist{background:var(--science)}
+.security{background:var(--security)}
+
+.topic-description,.application-description,.career-description{
+  color:#444; font-size:.95rem; line-height:1.55
+}
+
+/* ================================
+   FEATURE CARD (“Why Choose CS?”)
+==================================*/
+.feature-card{
+  background:#fff;border-radius:16px;padding:28px;text-align:left;
+  box-shadow:0 10px 30px rgba(16,24,40,.06)
+}
+.feature-card-row{
+  display:grid; gap:28px; align-items:center;
+  grid-template-columns:1fr;
+}
+@media (min-width:900px){
+  .feature-card-row{grid-template-columns:2fr 1fr}
+}
+.feature-title{font-size:clamp(1.5rem,2.6vw,1.8rem);margin:0 0 16px;color:#0f172a}
+.feature-list{
+  list-style:none; margin:0; padding:0; display:grid; gap:12px; color:#374151
+}
+.feature-list li{display:flex; align-items:center; line-height:1.6}
+.feature-list .check{
+  display:inline-grid; place-items:center; width:28px; height:28px; min-width:28px;
+  border-radius:9999px; margin-right:12px;
+  background:rgba(59,130,246,.12); color:var(--primary);
+  box-shadow:inset 0 0 0 2px rgba(59,130,246,.15)
+}
+
+/* illustration holder */
+.feature-card-media{display:flex;align-items:center;justify-content:center}
+
+/* network illustration style (online image) */
+.feature-illustration{
+  width:240px; max-width:95%; height:auto;
+  border-radius:50%; background:#fff; padding:14px;
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,.08));
+  image-rendering:-webkit-optimize-contrast
+}
+
+/* ================================
+   CTA
+==================================*/
+.cta-section{
+  background:var(--primary); color:#fff; text-align:center; padding:80px 0
+}
+.cta-title{font-size:clamp(2rem,4vw,2.5rem);margin:0 0 12px}
+.cta-description{max-width:800px;margin:0 auto; font-size:1.1rem; line-height:1.75}
+
+/* ================================
+   UTILITIES
+==================================*/
+.hide{display:none!important}
+.center{display:grid;place-items:center}
+.maxw-720{max-width:720px}
+.round{border-radius:9999px}
+.shadow-lg{box-shadow:0 12px 28px rgba(0,0,0,.14)}
+
+
+/* hero grid layout */
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:center;
+  gap:32px;
+  text-align:center;
+}
+@media(min-width:900px){
+  .hero-grid{
+    grid-template-columns:1fr 1fr;
+    text-align:left;
+  }
+}
+.hero-text{max-width:600px;margin:0 auto}
+.hero-media{display:flex;justify-content:center}
+.hero-illustration{
+  width:320px; /* bigger than before */
+  max-width:100%;
+  height:auto;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.12));
+}
